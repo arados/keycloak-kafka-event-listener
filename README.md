@@ -423,7 +423,7 @@ These extract a native library to `java.io.tmpdir` on first use, so it must be w
 
 | Component | Version |
 |---|---|
-| Keycloak | 26.8.x (built and tested against 26.8.1). `delivery-mode=outbox` relies on Keycloak-internal outbox classes and is only tested against that exact version |
+| Keycloak | 26.8.x (built and tested against 26.8.2). `delivery-mode=outbox` relies on Keycloak-internal outbox classes and is only tested against that exact version |
 | Java | 21 (as in the Keycloak image) |
 | Kafka client | `kafka-clients` 4.4.0, bundled |
 | Kafka brokers | those `kafka-clients` 4.4.0 supports: 2.1 or newer; tested with Apache Kafka 4.3.1 (KRaft) |

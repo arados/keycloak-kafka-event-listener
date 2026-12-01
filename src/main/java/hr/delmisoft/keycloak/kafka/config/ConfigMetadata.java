@@ -38,7 +38,7 @@ import org.keycloak.provider.ProviderConfigProperty;
 import org.keycloak.provider.ProviderConfigurationBuilder;
 
 /**
- * Declares the fixed options for {@code ProviderFactory#getConfigMetadata()}. Keycloak 26.8.1 neither validates
+ * Declares the fixed options for {@code ProviderFactory#getConfigMetadata()}. Keycloak 26.8.2 neither validates
  * SPI options against this nor displays it for event listeners; it documents the options in code and lets
  * future Keycloak versions surface them. The open-ended {@code producer-*} passthrough family is not listed.
  * README "Configuration" is the user-facing reference; keep the two in sync.
