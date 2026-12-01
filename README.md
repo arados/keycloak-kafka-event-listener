@@ -3,7 +3,7 @@
 Keycloak event listener that publishes **user events** and **admin events** to **Apache Kafka** as
 CloudEvents JSON.
 
-> **Status: 1.0.0.** Options, delivery modes and the event envelope (`kcschemaversion: 1`) are stable: removing or
+> **Status: 1.1.0.** Options, delivery modes and the event envelope (`kcschemaversion: 1`) are stable: removing or
 > renaming any of them needs a new major version (see [Versioning](#versioning)).
 
 ## Features
