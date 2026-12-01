@@ -52,8 +52,8 @@ public record DetailRedaction(Set<String> allowedKeys, Set<String> redactedKeys)
             "client_assertion", "assertion", "device_code", "pre-authorized_code");
 
     /**
-     * Detail keys Keycloak 26.8.1 core sets that are <em>not</em> constants of {@link Details}: string literals
-     * or constants of other classes. Paths are relative to the Keycloak source tree at tag 26.8.1; re-check on
+     * Detail keys Keycloak 26.8.2 core sets that are <em>not</em> constants of {@link Details}: string literals
+     * or constants of other classes. Paths are relative to the Keycloak source tree at tag 26.8.2; re-check on
      * Keycloak bumps ({@code git grep -nE '(^|[^A-Za-z])detail\('}). Custom user-profile attributes produce
      * {@code previous_<attr>} / {@code updated_<attr>} keys (EventAuditingAttributeChangeListener) that are
      * realm-specific and therefore not listed: allowlist them if wanted.
@@ -67,7 +67,7 @@ public record DetailRedaction(Set<String> allowedKeys, Set<String> redactedKeys)
             // services/.../protocol/oidc/endpoints/AuthorizationEndpointChecker.java:481,
             // TokenIntrospectionEndpoint.java:212, services/.../protocol/oidc/par/endpoints/AbstractParEndpoint.java:97
             "detail",
-            // services/.../protocol/oidc/grants/device/endpoints/DeviceEndpoint.java:259
+            // services/.../protocol/oidc/grants/device/endpoints/DeviceEndpoint.java:261
             "device_code_user_session_id",
             // services/.../authentication/authenticators/broker/IdpCreateUserIfUniqueAuthenticator.java:146
             // ("existing_" + UserModel.EMAIL / UserModel.USERNAME, lines 167-190)
@@ -79,7 +79,7 @@ public record DetailRedaction(Set<String> allowedKeys, Set<String> redactedKeys)
             // Details.PREF_PREVIOUS / PREF_UPDATED + UserModel.LOCALE: services/.../locale/DefaultLocaleUpdaterProvider.java:49-50
             "previous_locale", "updated_locale",
             // Details.PREF_PREVIOUS + Details.IDENTITY_PROVIDER_USERNAME:
-            // services/.../services/resources/IdentityBrokerService.java:994
+            // services/.../services/resources/IdentityBrokerService.java:991
             "previous_identity_provider_identity",
             // WebAuthnConstants (services/src/main/java/org/keycloak/WebAuthnConstants.java:67-83), used by
             // authenticators/browser/WebAuthnAuthenticator.java and requiredactions/WebAuthnRegister.java
@@ -92,7 +92,7 @@ public record DetailRedaction(Set<String> allowedKeys, Set<String> redactedKeys)
             "membershiptype",
             // OAuth2Constants.SUBJECT_ISSUER: services/.../protocol/oidc/tokenexchange/AbstractTokenExchangeProvider.java:143
             "subject_issuer",
-            // SamlProtocol.SAML_LOGOUT_REQUEST_ID: services/.../protocol/saml/SamlProtocol.java:805
+            // SamlProtocol.SAML_LOGOUT_REQUEST_ID: services/.../protocol/saml/SamlProtocol.java:806
             "saml_logout_request_id",
             // AdminEventV2Builder.API_VERSION_DETAIL_KEY: rest/admin-v2/services/.../events/admin/v2/AdminEventV2Builder.java:43
             "apiversion");

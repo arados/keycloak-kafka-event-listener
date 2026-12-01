@@ -23,13 +23,13 @@ Keycloak event listener SPI plugin that publishes Keycloak **user events** and *
 **Apache Kafka**. Repo: https://github.com/arados/keycloak-kafka-event-listener. Single-module Maven project; the build output is one shaded JAR you drop into Keycloak's
 `providers/`.
 
-- **Keycloak version**: 26.8.1
+- **Keycloak version**: 26.8.2
 - **Kafka client**: 4.4.0 (bundled); dev broker image `apache/kafka:4.3.1` (KRaft)
 - **Java**: 21
 - **Provider id**: `kafka-events` (Realm settings → Events → Event listeners)
 - **Package**: `hr.delmisoft.keycloak.kafka`
 - **Status**: async (at-most-once) and outbox (at-least-once) delivery, metrics, TLS/SASL; unit + e2e tested;
-  not released yet
+  released (GitHub Releases, tags `vX.Y.Z`)
 
 Sibling project `../keycloak-otp` (same author) is the template this repo was created from: same build,
 CI, e2e wiring, versioning rules and test style (otp is multi-module because it ships several features; this

@@ -31,7 +31,7 @@
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <keycloak.version>26.8.1</keycloak.version>
+        <keycloak.version>26.8.2</keycloak.version>
         <kafka.version>4.4.0</kafka.version>
         <!-- The micrometer-core Keycloak ships (lib/lib/main); provided at runtime, never bundled. -->
         <micrometer.version>1.17.1</micrometer.version>
@@ -158,7 +158,7 @@
                         </goals>
                         <configuration>
                             <createDependencyReducedPom>false</createDependencyReducedPom>
-                            <!-- Keycloak 26.8.1 already ships slf4j-api (2.0.x), jackson and micrometer;
+                            <!-- Keycloak 26.8.2 already ships slf4j-api (2.0.x), jackson and micrometer;
                                  it does NOT ship kafka-clients or the compression codecs. Bundle only
                                  what Keycloak lacks, and of the codecs only lz4 (D4; zstd-jni and
                                  snappy-java are excluded on the dependency above). Re-check with the
