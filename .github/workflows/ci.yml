@@ -107,40 +107,53 @@ jobs:
           cache: maven
 
       # Runners start empty, so without this every run re-downloads the whole NVD
-      # database (~380k records, 10+ min). Restore the newest copy and let the plugin
-      # fetch only the delta. Each run saves under a unique key (cache entries are
-      # immutable) and the restore prefix picks the most recent one; main's caches are
-      # readable from tag runs.
+      # database (~435k records, 10+ min). Restore the newest copy and let the plugin
+      # fetch only the delta. Each run attempt saves under a unique key (cache entries
+      # are immutable; a re-run keeps the run id, so the attempt is part of the key) and
+      # the restore prefix picks the most recent one; main's caches are readable from
+      # tag runs.
       - name: Restore NVD data cache
         id: nvd-cache
         uses: actions/cache/restore@v6
         with:
           path: ~/.dependency-check-data
-          key: dc-data-${{ github.run_id }}
+          key: dc-data-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: dc-data-
 
-      # nvdValidForHours skips the NVD update entirely when the restored data is
-      # fresher than that (default 4h), e.g. a tag pushed right after a main run.
-      # The Sonatype OSS Index analyzer is off: it now answers 401 without an
-      # account, which fails the whole scan. NVD remains the primary data source.
-      - name: OWASP Dependency-Check
+      # The update is its own step so the cache is saved only when it completed: an
+      # update that fails part-way (rejected NVD_API_KEY, NVD outage) leaves a partial
+      # H2 database that the next run would restore and, within nvdValidForHours,
+      # might not even refresh. nvdValidForHours skips the NVD download when the
+      # restored data is fresher than that (default 4h), e.g. a tag pushed right after
+      # a main run.
+      - name: Update NVD data
+        id: nvd-update
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: >
-          mvn dependency-check:check -B
+          mvn dependency-check:update-only -B
           -DnvdApiKey="$NVD_API_KEY"
           -DdataDirectory="$HOME/.dependency-check-data"
           -DnvdValidForHours=24
+
+      # The Sonatype OSS Index analyzer is off: it now answers 401 without an
+      # account, which fails the whole scan. NVD remains the primary data source.
+      - name: OWASP Dependency-Check
+        run: >
+          mvn dependency-check:check -B
+          -DautoUpdate=false
+          -DdataDirectory="$HOME/.dependency-check-data"
           -DossIndexAnalyzerEnabled=false
           -DfailBuildOnCVSS=9
 
-      # always(): a scan that fails on a finding has still done the expensive update.
+      # always(): a scan that fails on a finding has still done the expensive update;
+      # a failed update must not be saved (see "Update NVD data").
       - name: Save NVD data cache
-        if: always()
+        if: always() && steps.nvd-update.outcome == 'success'
         uses: actions/cache/save@v6
         with:
           path: ~/.dependency-check-data
-          key: dc-data-${{ github.run_id }}
+          key: dc-data-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Upload dependency-check report
         if: always()
